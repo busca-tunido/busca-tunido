@@ -1,14 +1,13 @@
 # BuscaTuNido
 
-Monorepository and multi-agent orchestration workspace for the BuscaTuNido student accommodation platform.
+Monorepository for the BuscaTuNido student accommodation platform.
 
 ## Architecture
 
-```
+```text
 busca-tunido/
-├── web/           # Frontend Next.js application (Git submodule)
-├── api/           # Backend NestJS REST API (Git submodule)
-└── orchestrator/  # Multi-agent orchestration engine (CrewAI & uv)
+├── web/   # Frontend Next.js application (Git submodule)
+└── api/   # Backend NestJS REST API with PostgreSQL + MongoDB (Git submodule)
 ```
 
 ## Public Deployments & Links
@@ -28,12 +27,8 @@ busca-tunido/
 
 - **Node.js** >= 20.x
 - **pnpm** >= 9.x
-- **Python** >= 3.12
-- **uv** >= 0.4.x
 - **just**: Command runner
-- **Worktrunk (`wt`)**: Git worktree manager.
-- **Antigravity CLI (`agy`)**
-- **MongoDB Atlas**
+- **PostgreSQL** (Neon) & **MongoDB Atlas**
 
 ### Clone with Submodules
 
@@ -51,40 +46,20 @@ All common tasks can be run directly from the root using [just](https://github.c
 # Install dependencies across all submodules
 just install
 
-# Builds & Tests
-just build                # Compile both web (Next.js) and api (NestJS) production bundles
+# Quality gate, typecheck, and tests
+just check                # Run Biome check/autofix across web and api
+just typecheck            # Run TypeScript check across web and api
 just test                 # Run Vitest test suites across web and api
-just seed                 # Seed database on MongoDB Atlas
+just verify               # Run check, typecheck, and test across web and api
+
+# OpenAPI contract, Postman & Databases
+just prisma-generate      # Generate MongoDB and PostgreSQL Prisma clients
+just db-push              # Push PostgreSQL schema to Neon
+just openapi              # Build api, export OpenAPI schema, and regenerate web types
+just postman              # Regenerate Postman collection from OpenAPI
+just seed                 # Seed PostgreSQL and MongoDB databases via api
 
 # Development servers
-just web-dev              # Start Next.js frontend (Turbopack)
-just api-dev              # Start NestJS backend in watch mode
-
-# Multi-Agent Orchestrator
-just verify               # Quality gate (Biome, TSC, Vitest) across both web and api
-just waves                # List all multi-agent waves and assigned files
-just run-wave 3           # Execute a specific wave in parallel worktrees
-just run-waves 1 5        # Run a range of waves sequentially
+just dev-web              # Start Next.js frontend (Turbopack)
+just dev-api              # Start NestJS backend in watch mode
 ```
-
-### Parallel Worktree Management (Worktrunk)
-
-Parallel agent workspaces are isolated within the git-ignored `trees/` directory using [Worktrunk](https://worktrunk.dev) (`wt`) and configured via `orchestrator/config/wt.toml`:
-
-```bash
-# Create worktree and branch for a worker inside trees/
-just wt-switch web feat/task-name
-# or directly:
-wt -C web --config orchestrator/config/wt.toml switch --create feat/task-name
-
-# List active worktrees and status
-just worktrees web
-# or directly:
-wt -C web --config orchestrator/config/wt.toml list
-
-# Remove worktree and delete branch after integration
-just wt-remove web feat/task-name
-# or directly:
-wt -C web --config orchestrator/config/wt.toml remove --force feat/task-name -D
-```
-
