@@ -10,8 +10,7 @@ install:
     just prisma-generate
 
 prisma-generate:
-    pnpm -C api exec prisma generate --schema=prisma/schema.prisma
-    pnpm -C api exec prisma generate --schema=prisma/schema.sql.prisma
+    pnpm -C api run prisma:generate
 
 db-push:
     pnpm -C api exec prisma db push --schema=prisma/schema.sql.prisma
@@ -24,20 +23,23 @@ check target="both":
     @if ("{{target}}" -in @("both", "api")) { pnpm -C api run check }
     @if ("{{target}}" -in @("both", "web")) { pnpm -C web run check }
 
+review target="both":
+    @if ("{{target}}" -in @("both", "api")) { pnpm -C api run review }
+    @if ("{{target}}" -in @("both", "web")) { pnpm -C web run review }
+
 test target="both":
     @if ("{{target}}" -in @("both", "api")) { pnpm -C api run test }
-    @if ("{{target}}" -in @("both", "web")) { pnpm -C web exec vitest run }
+    @if ("{{target}}" -in @("both", "web")) { pnpm -C web run test }
 
 verify target="both":
-    just check {{target}}
+    just review {{target}}
     just typecheck {{target}}
     just test {{target}}
 
 openapi:
-    just prisma-generate
     pnpm -C api run build
     pnpm -C api run openapi:export
-    pnpm -C web exec openapi-typescript src/lib/openapi.json -o src/lib/api-schema.d.ts --immutable --default-non-nullable
+    pnpm -C web run api:generate
     pnpm -C web exec biome format --write src/lib/api-schema.d.ts src/lib/openapi.json
 
 postman:

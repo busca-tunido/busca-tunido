@@ -28,7 +28,8 @@ For multi-step or parallel work, use the chat agent harness directly (native sub
 - `just prisma-generate`: Generate both MongoDB (`schema.prisma`) and PostgreSQL (`schema.sql.prisma`) Prisma clients.
 - `just db-push`: Push the PostgreSQL Prisma schema (`schema.sql.prisma`) to Neon.
 - `just check [target]`, `just typecheck [target]`, `just test [target]`: Run Biome, TypeScript, and Vitest across `web`, `api`, or `both`.
-- `just verify [target]`: Run `check`, `typecheck`, and `test` sequentially across `web`, `api`, or `both`.
+- `just review [target]`: Run Biome without modifying files.
+- `just verify [target]`: Run `review`, `typecheck`, and `test` sequentially across `web`, `api`, or `both`.
 - `just openapi`: Generate Prisma clients, build `api`, export OpenAPI schema, and regenerate `web` client types.
 - `just postman`: Regenerate `api/buscatunido.postman_collection.json`.
 - `just seed`: Seed both PostgreSQL and MongoDB via `api`.

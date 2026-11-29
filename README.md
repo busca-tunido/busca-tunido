@@ -13,8 +13,7 @@ busca-tunido/
 ## Public Deployments & Links
 
 - **Official Web App**: [https://buscatunido.vercel.app](https://buscatunido.vercel.app)
-- **Production API**: [https://buscatunido-api.onrender.com](https://buscatunido-api.onrender.com)
-- **API Documentation**: [https://buscatunido-api.onrender.com/api/docs](https://buscatunido-api.onrender.com/api/docs)
+- **API deployment**: Cloud Run. Configure the assigned service URL in the web application's `API_INTERNAL_URL`. OpenAPI documentation is available at `/api/docs` on that host.
 
 ## Submodules
 
@@ -25,8 +24,8 @@ busca-tunido/
 
 ### Prerequisites
 
-- **Node.js** >= 20.x
-- **pnpm** >= 9.x
+- **Node.js** 24.x
+- **pnpm** 12.21.0
 - **just**: Command runner
 - **PostgreSQL** (Neon) & **MongoDB Atlas**
 
@@ -50,7 +49,8 @@ just install
 just check                # Run Biome check/autofix across web and api
 just typecheck            # Run TypeScript check across web and api
 just test                 # Run Vitest test suites across web and api
-just verify               # Run check, typecheck, and test across web and api
+just review               # Check both submodules without writing files
+just verify               # Run review, typecheck, and test across web and api
 
 # OpenAPI contract, Postman & Databases
 just prisma-generate      # Generate MongoDB and PostgreSQL Prisma clients
